@@ -1,0 +1,15 @@
+# Third-party published times used by the back-calculations (see tools/inputs/README.md)
+tools/inputs/*.local.json
+
+# Withheld from the public repository (see verification/reports/engine_compat_2026-12-18_egypt_v3.md)
+verification/reports/engine_compat_2026-12-18_egypt_v3_input.json
+
+# Private notes never belong here
+TASKS_*.md
+*.private.md
+
+# Build and tool caches
+tools/engine_compat/.dart_tool/
+__pycache__/
+*.pyc
+.DS_Store

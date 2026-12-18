@@ -1,0 +1,79 @@
+{
+  "muslim_world_league": {
+    "dataset_version": "1",
+    "undetermined": [],
+    "preset_overrides": {},
+    "adhan 2.0.0+1": {
+      "cases": 3172,
+      "times_compared": 19032,
+      "differences": {},
+      "verdict": "exact"
+    },
+    "global_prayer_times 0.1.0": {
+      "cases": 3172,
+      "times_compared": 19032,
+      "differences": {},
+      "verdict": "exact"
+    },
+    "prayerParameters_matches_preset": true
+  },
+  "egyptian": {
+    "dataset_version": "3",
+    "undetermined": [],
+    "preset_overrides": {
+      "dhuhr": 0
+    },
+    "adhan 2.0.0+1": {
+      "cases": 3172,
+      "times_compared": 19032,
+      "differences": {},
+      "verdict": "exact"
+    },
+    "global_prayer_times 0.1.0": {
+      "cases": 3172,
+      "times_compared": 19032,
+      "differences": {},
+      "verdict": "exact"
+    },
+    "prayerParameters_matches_preset": true
+  },
+  "turkey": {
+    "dataset_version": "1",
+    "undetermined": [],
+    "preset_overrides": {},
+    "adhan 2.0.0+1": {
+      "cases": 3172,
+      "times_compared": 19032,
+      "differences": {},
+      "verdict": "exact"
+    },
+    "global_prayer_times 0.1.0": {
+      "cases": 3172,
+      "times_compared": 19032,
+      "differences": {},
+      "verdict": "exact"
+    },
+    "prayerParameters_matches_preset": true
+  },
+  "moon_sighting_committee": {
+    "dataset_version": "1",
+    "undetermined": [],
+    "preset_overrides": {},
+    "adhan 2.0.0+1": {
+      "cases": 3172,
+      "times_compared": 19032,
+      "differences": {},
+      "verdict": "exact"
+    },
+    "global_prayer_times 0.1.0": {
+      "cases": 3172,
+      "times_compared": 19032,
+      "differences": {},
+      "verdict": "exact"
+    },
+    "prayerParameters_matches_preset": true
+  },
+  "umm_al_qura": {
+    "skipped": "no engine preset to compare with"
+  }
+}

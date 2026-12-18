@@ -1,0 +1,7 @@
+{
+  "schema_version": 3,
+  "status": "proposed_not_adopted",
+  "note": "Nothing has been measured against real references. Do not rely on these numbers.",
+  "against_astronomical": { "fajr": 1, "sunrise": 1, "dhuhr": 1, "asr": 1, "maghrib": 1, "isha": 1 },
+  "against_published_schedule": { "fajr": 2, "sunrise": 1, "dhuhr": 1, "asr": 1, "maghrib": 1, "isha": 2 }
+}

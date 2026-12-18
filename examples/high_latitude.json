@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "global_default",
+      "applies_from_latitude": 48,
+      "applies_until_latitude": 65.7,
+      "method": "angle_based",
+      "source": "Product decision of the Miqat app, 2026-12. Differs from the 2007 clarification of the Fiqh Council, which uses the actual time when twilight signs appear",
+      "review": { "state": "pending_religious_review", "reviewed_by": null, "reviewed_on": null }
+    },
+    {
+      "id": "polar_reference_latitude_45",
+      "applies_from_latitude": 65.7,
+      "applies_until_latitude": null,
+      "method": "reference_latitude",
+      "reference_latitude": 45,
+      "estimated": true,
+      "source": "Muslim World League Fiqh Council, 9th session 1406H, reaffirmed 19th session 2007. Applying it all year is Miqat's reading, not the ruling's text",
+      "review": { "state": "pending_religious_review", "reviewed_by": null, "reviewed_on": null }
+    }
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "_note": "Fixtures only. Invented records that exercise tools/derive_status.py. They say nothing about any country, and the tool refuses them inside the dataset.",
+  "today": "2026-12-15",
+  "current_engines": {
+    "adhan": "2.0.0+1"
+  },
+  "cases": [
+    {
+      "name": "no evidence",
+      "expect": {
+        "calculation": "none",
+        "official": "none",
+        "local": "none"
+      },
+      "evidence": []
+    },
+    {
+      "name": "cross-check only does not raise anything",
+      "expect": {
+        "calculation": "none",
+        "official": "none",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "secondary_comparison",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "name": "astronomical, four seasons, pass",
+      "expect": {
+        "calculation": "checked",
+        "official": "none",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "astronomical",
+          "result": "pass",
+          "engine": {
+            "name": "adhan",
+            "version": "2.0.0+1"
+          },
+          "seasons": [
+            "spring_equinox",
+            "summer_solstice",
+            "autumn_equinox",
+            "winter_solstice"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "astronomical, only winter",
+      "expect": {
+        "calculation": "none",
+        "official": "none",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "astronomical",
+          "result": "pass",
+          "engine": {
+            "name": "adhan",
+            "version": "2.0.0+1"
+          },
+          "seasons": [
+            "winter_solstice"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "official pass, one month",
+      "expect": {
+        "calculation": "none",
+        "official": "checked",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "official",
+          "result": "pass",
+          "days": 31,
+          "valid_until": "2027-12-31"
+        }
+      ]
+    },
+    {
+      "name": "official pass but expired",
+      "expect": {
+        "calculation": "none",
+        "official": "needs_review",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "official",
+          "result": "pass",
+          "days": 31,
+          "valid_until": "2026-06-30"
+        }
+      ]
+    },
+    {
+      "name": "official fail",
+      "expect": {
+        "calculation": "none",
+        "official": "failed",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "official",
+          "result": "fail",
+          "days": 31,
+          "valid_until": "2027-12-31"
+        }
+      ]
+    },
+    {
+      "name": "local pass, too short",
+      "expect": {
+        "calculation": "none",
+        "official": "none",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "local_mosque",
+          "result": "pass",
+          "days": 7,
+          "valid_until": "2027-12-31"
+        }
+      ]
+    },
+    {
+      "name": "regression baseline never counts",
+      "expect": {
+        "calculation": "none",
+        "official": "none",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "regression_baseline",
+          "result": "pass",
+          "days": 365
+        }
+      ]
+    },
+    {
+      "name": "NEW astronomical evidence from another engine version needs review",
+      "expect": {
+        "calculation": "needs_review",
+        "official": "none",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "astronomical",
+          "result": "pass",
+          "engine": {
+            "name": "adhan",
+            "version": "1.0.0"
+          },
+          "seasons": [
+            "spring_equinox",
+            "summer_solstice",
+            "autumn_equinox",
+            "winter_solstice"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NEW evidence for another profile is ignored",
+      "expect": {
+        "calculation": "none",
+        "official": "none",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "official",
+          "result": "pass",
+          "profile": "other",
+          "days": 31,
+          "valid_until": "2027-12-31"
+        }
+      ]
+    },
+    {
+      "name": "NEW an old failure that has expired no longer blocks",
+      "expect": {
+        "calculation": "none",
+        "official": "checked",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "official",
+          "result": "fail",
+          "days": 31,
+          "valid_until": "2026-01-31"
+        },
+        {
+          "type": "official",
+          "result": "pass",
+          "days": 31,
+          "valid_until": "2027-12-31"
+        }
+      ]
+    },
+    {
+      "name": "NEW official evidence that covers only some prayers is partial",
+      "expect": {
+        "calculation": "none",
+        "official": "partial",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "official",
+          "result": "pass",
+          "days": 31,
+          "valid_until": "2027-12-31",
+          "prayers_covered": [
+            "fajr",
+            "dhuhr",
+            "maghrib"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NEW all six prayers covered by two records is checked",
+      "expect": {
+        "calculation": "none",
+        "official": "checked",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "official",
+          "result": "pass",
+          "days": 31,
+          "valid_until": "2027-12-31",
+          "prayers_covered": [
+            "fajr",
+            "sunrise",
+            "dhuhr"
+          ]
+        },
+        {
+          "type": "official",
+          "result": "pass",
+          "days": 31,
+          "valid_until": "2027-12-31",
+          "prayers_covered": [
+            "asr",
+            "maghrib",
+            "isha"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NEW a failure on one prayer fails the axis",
+      "expect": {
+        "calculation": "none",
+        "official": "failed",
+        "local": "none"
+      },
+      "evidence": [
+        {
+          "type": "official",
+          "result": "pass",
+          "days": 31,
+          "valid_until": "2027-12-31",
+          "prayers_covered": [
+            "fajr",
+            "sunrise",
+            "dhuhr",
+            "asr",
+            "maghrib"
+          ]
+        },
+        {
+          "type": "official",
+          "result": "fail",
+          "days": 31,
+          "valid_until": "2027-12-31",
+          "prayers_covered": [
+            "isha"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NEW open blockers refuse a claim of official match",
+      "expect": {
+        "calculation": "none",
+        "official": "blocked",
+        "local": "none"
+      },
+      "blockers": [
+        "ramadan period definition unresolved"
+      ],
+      "evidence": [
+        {
+          "type": "official",
+          "result": "pass",
+          "days": 31,
+          "valid_until": "2027-12-31"
+        }
+      ]
+    }
+  ],
+  "invalid_records": [
+    {
+      "name": "no licence",
+      "expect_error": "source.license",
+      "record": {
+        "id": "x",
+        "type": "official",
+        "profile": "p",
+        "location": {
+          "name": "A",
+          "lat": 1,
+          "lng": 1
+        },
+        "period": {
+          "from": "2026-01-01",
+          "to": "2026-01-31"
+        },
+        "source": {
+          "name": "s",
+          "retrieved_on": "2026-02-01",
+          "reference_id": "umm_al_qura_official_calendar"
+        },
+        "result": "pass",
+        "reviewed_on": "2026-02-02",
+        "valid_until": "2027-01-01"
+      }
+    },
+    {
+      "name": "no location",
+      "expect_error": "location",
+      "record": {
+        "id": "x",
+        "type": "official",
+        "profile": "p",
+        "period": {
+          "from": "2026-01-01",
+          "to": "2026-01-31"
+        },
+        "source": {
+          "name": "s",
+          "license": "l",
+          "retrieved_on": "2026-02-01",
+          "reference_id": "umm_al_qura_official_calendar"
+        },
+        "result": "pass",
+        "reviewed_on": "2026-02-02",
+        "valid_until": "2027-01-01"
+      }
+    },
+    {
+      "name": "official without valid_until",
+      "expect_error": "valid_until",
+      "record": {
+        "id": "x",
+        "type": "official",
+        "profile": "p",
+        "location": {
+          "name": "A",
+          "lat": 1,
+          "lng": 1
+        },
+        "period": {
+          "from": "2026-01-01",
+          "to": "2026-01-31"
+        },
+        "source": {
+          "name": "s",
+          "license": "l",
+          "retrieved_on": "2026-02-01",
+          "reference_id": "umm_al_qura_official_calendar"
+        },
+        "result": "pass",
+        "reviewed_on": "2026-02-02"
+      }
+    },
+    {
+      "name": "fixture flag inside the dataset",
+      "expect_error": "fixture",
+      "record": {
+        "id": "x",
+        "fixture": true,
+        "type": "official",
+        "profile": "p",
+        "location": {
+          "name": "A",
+          "lat": 1,
+          "lng": 1
+        },
+        "period": {
+          "from": "2026-01-01",
+          "to": "2026-01-31"
+        },
+        "source": {
+          "name": "s",
+          "license": "l",
+          "retrieved_on": "2026-02-01",
+          "reference_id": "umm_al_qura_official_calendar"
+        },
+        "result": "pass",
+        "reviewed_on": "2026-02-02",
+        "valid_until": "2027-01-01"
+      }
+    },
+    {
+      "name": "a complete record is accepted",
+      "expect_error": null,
+      "record": {
+        "id": "x",
+        "type": "official",
+        "profile": "p",
+        "location": {
+          "name": "A",
+          "lat": 1,
+          "lng": 1
+        },
+        "period": {
+          "from": "2026-01-01",
+          "to": "2026-01-31"
+        },
+        "source": {
+          "name": "s",
+          "license": "l",
+          "retrieved_on": "2026-02-01",
+          "reference_id": "umm_al_qura_official_calendar"
+        },
+        "result": "pass",
+        "reviewed_on": "2026-02-02",
+        "valid_until": "2027-01-01"
+      }
+    },
+    {
+      "name": "secondary comparison inside the dataset",
+      "expect_error": "belong in verification/reports",
+      "record": {
+        "id": "x",
+        "type": "secondary_comparison",
+        "profile": "p",
+        "location": {
+          "name": "A",
+          "lat": 1,
+          "lng": 1
+        },
+        "period": {
+          "from": "2026-01-01",
+          "to": "2026-01-31"
+        },
+        "source": {
+          "name": "s",
+          "license": "l",
+          "retrieved_on": "2026-02-01",
+          "reference_id": "umm_al_qura_official_calendar"
+        },
+        "result": "pass",
+        "reviewed_on": "2026-02-02",
+        "valid_until": "2027-01-01"
+      }
+    },
+    {
+      "name": "unknown reference",
+      "expect_error": "reference_id",
+      "record": {
+        "id": "x",
+        "type": "official",
+        "profile": "p",
+        "location": {
+          "name": "A",
+          "lat": 1,
+          "lng": 1
+        },
+        "period": {
+          "from": "2026-01-01",
+          "to": "2026-01-31"
+        },
+        "source": {
+          "name": "s",
+          "license": "l",
+          "retrieved_on": "2026-02-01",
+          "reference_id": "nope"
+        },
+        "result": "pass",
+        "reviewed_on": "2026-02-02",
+        "valid_until": "2027-01-01"
+      }
+    }
+  ],
+  "scope_cases": [
+    {
+      "name": "documented scope",
+      "scope": {
+        "kind": "box",
+        "lat": [
+          16,
+          33
+        ],
+        "lng": [
+          34.5,
+          56
+        ],
+        "status": "documented",
+        "documented_by": {
+          "type": "independent_test",
+          "reference": "invented"
+        },
+        "edge_margin_degrees": 0.5
+      },
+      "points": [
+        {
+          "name": "inside (Riyadh)",
+          "lat": 24.71,
+          "lng": 46.68,
+          "expect": "corrected"
+        },
+        {
+          "name": "outside (Cairo)",
+          "lat": 30.04,
+          "lng": 31.24,
+          "expect": "base_method_only"
+        },
+        {
+          "name": "near the edge",
+          "lat": 24.0,
+          "lng": 34.7,
+          "expect": "unsupported_or_unverified"
+        }
+      ]
+    },
+    {
+      "name": "unverified scope says nothing, even inside",
+      "scope": {
+        "kind": "box",
+        "lat": [
+          16,
+          33
+        ],
+        "lng": [
+          34.5,
+          56
+        ],
+        "status": "unverified",
+        "documented_by": null,
+        "edge_margin_degrees": 0.5
+      },
+      "points": [
+        {
+          "name": "inside (Riyadh)",
+          "lat": 24.71,
+          "lng": 46.68,
+          "expect": "unsupported_or_unverified"
+        }
+      ]
+    },
+    {
+      "name": "a nearby city working is not documentation",
+      "expect_error": "documented_by",
+      "scope": {
+        "kind": "box",
+        "lat": [
+          16,
+          33
+        ],
+        "lng": [
+          34.5,
+          56
+        ],
+        "status": "documented",
+        "documented_by": {
+          "type": "nearby_city_success",
+          "reference": "Riyadh matched"
+        }
+      }
+    }
+  ],
+  "reference_method_cases": [
+    {
+      "name": "Isha \"85 min\" is an interval, not an angle",
+      "params": {
+        "Fajr": 18.25,
+        "Isha": "85 min"
+      },
+      "expect": {
+        "fajr": {
+          "angle": 18.25
+        },
+        "isha": {
+          "interval_minutes": 85
+        },
+        "maghrib": {
+          "not_stated": true
+        }
+      }
+    },
+    {
+      "name": "Isha 16.5 is an angle",
+      "params": {
+        "Fajr": 19.25,
+        "Isha": 16.5
+      },
+      "expect": {
+        "fajr": {
+          "angle": 19.25
+        },
+        "isha": {
+          "angle": 16.5
+        },
+        "maghrib": {
+          "not_stated": true
+        }
+      }
+    },
+    {
+      "name": "Maghrib as minutes is an offset, as a number is an angle",
+      "params": {
+        "Fajr": 17.25,
+        "Maghrib": "2 min",
+        "Isha": "70 min"
+      },
+      "expect": {
+        "fajr": {
+          "angle": 17.25
+        },
+        "isha": {
+          "interval_minutes": 70
+        },
+        "maghrib": {
+          "offset_minutes": 2
+        }
+      }
+    },
+    {
+      "name": "Maghrib angle",
+      "params": {
+        "Fajr": 16.75,
+        "Isha": 13.5,
+        "Maghrib": 4.25
+      },
+      "expect": {
+        "fajr": {
+          "angle": 16.75
+        },
+        "isha": {
+          "angle": 13.5
+        },
+        "maghrib": {
+          "angle": 4.25
+        }
+      }
+    },
+    {
+      "name": "missing parameters are not zero",
+      "params": {
+        "shafaq": "general"
+      },
+      "expect": {
+        "fajr": {
+          "not_stated": true
+        },
+        "isha": {
+          "not_stated": true
+        },
+        "maghrib": {
+          "not_stated": true
+        }
+      }
+    },
+    {
+      "name": "an unreadable value is rejected, never guessed",
+      "params": {
+        "Fajr": 18,
+        "Isha": "after dark"
+      },
+      "expect_error": "isha"
+    }
+  ]
+}

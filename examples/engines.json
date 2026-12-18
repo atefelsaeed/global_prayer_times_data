@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "engines": {
+    "adhan": {
+      "version": "2.0.0+1",
+      "calculation_models": [
+        "angle_based",
+        "interval_based",
+        "seasonal_formula"
+      ],
+      "formulas": [
+        "moonsighting_adhan_implementation"
+      ],
+      "correction_references": [],
+      "compatibility": {
+        "status": "tested",
+        "tested_on": "2026-12-18",
+        "report": "verification/reports/engine_compat_2026-12-18.md"
+      }
+    },
+    "global_prayer_times": {
+      "version": "0.1.0",
+      "calculation_models": [
+        "angle_based",
+        "interval_based",
+        "seasonal_formula",
+        "correction_table",
+        "hybrid"
+      ],
+      "formulas": [
+        "moonsighting_adhan_implementation"
+      ],
+      "correction_references": [
+        "tswq_ontime_prayer_umm_al_qura"
+      ],
+      "formerly": "miqat_prayer_engine (Miqat's engine up to 1.4.2, moved unchanged into the package)",
+      "compatibility": {
+        "status": "tested",
+        "tested_on": "2026-12-18",
+        "report": "verification/reports/engine_compat_2026-12-18.md"
+      }
+    }
+  }
+}

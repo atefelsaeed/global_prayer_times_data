@@ -1,0 +1,199 @@
+{
+  "schema_version": 3,
+  "dataset_version": "0.0.1-draft",
+  "last_reviewed": null,
+  "countries": [
+    {
+      "code": "EG",
+      "default_profile": "egypt",
+      "profiles": {
+        "egypt": {
+          "method": "egyptian",
+          "asr": "standard",
+          "extra_adjustments": null,
+          "high_latitude": {
+            "rule": "global_default"
+          },
+          "notes": "No source states added minutes. Dhuhr +0 is inferred from published times (method egyptian v3), not confirmed by the authority. The authority publishes about 78 cities; no rule for other places.",
+          "method_version": "3",
+          "geographic_scope": null,
+          "effective": {
+            "from": null,
+            "until": null
+          },
+          "asr_source": {
+            "origin": "inferred_from_published_times",
+            "read_on": "2026-12-17",
+            "note": "No text states the Asr rule. The published Asr of ESA and NRIAG for Cairo matches a shadow factor of 1 (standard / Shafi'i) to within 0.06° on three dates (tools/egypt_backcalc.py); Hanafi is about 8° away."
+          }
+        }
+      },
+      "regions": [],
+      "known_disagreements": [],
+      "evidence": [],
+      "release_scope": {
+        "status": "included",
+        "reason": null,
+        "revisit_when": null
+      }
+    },
+    {
+      "code": "MA",
+      "default_profile": "morocco",
+      "profiles": {
+        "morocco": {
+          "method": null,
+          "provisional_method": "muslim_world_league",
+          "asr": "standard",
+          "extra_adjustments": null,
+          "high_latitude": {
+            "rule": "global_default"
+          },
+          "notes": "The method used by the competent authority is not established. The provisional one is only what an app can use meanwhile.",
+          "geographic_scope": null,
+          "effective": {
+            "from": null,
+            "until": null
+          }
+        }
+      },
+      "regions": [],
+      "known_disagreements": [
+        {
+          "description": "A user report said times differ from local mosque tables. The cause beyond a clock-offset issue is unknown; tables from a local mosque have been requested and not received.",
+          "opened": "2026-12-14",
+          "severity": "unresolved"
+        }
+      ],
+      "evidence": [],
+      "release_scope": {
+        "status": "included",
+        "reason": null,
+        "revisit_when": null
+      }
+    },
+    {
+      "code": "TR",
+      "default_profile": "diyanet",
+      "profiles": {
+        "diyanet": {
+          "method": "turkey",
+          "asr": "standard",
+          "extra_adjustments": null,
+          "high_latitude": {
+            "rule": "global_default"
+          },
+          "notes": "The method carries the minute conventions: stated by Diyanet (temkin.php). Angles and Asr inferred from published times. Imsak is both the start of the fast and of Fajr; the earlier Fajr adhan outside Ramadan is administrative (sabah_ezani.php). See RESEARCH_turkey.md.",
+          "method_version": "1",
+          "geographic_scope": null,
+          "effective": {
+            "from": null,
+            "until": null
+          },
+          "asr_source": {
+            "origin": "inferred_from_published_times",
+            "read_on": "2026-12-18",
+            "note": "No Diyanet page read states the Asr rule. After removing its stated 4-minute temkin, the published Ankara Asr matches a shadow factor of 1 (standard) within 0.15 degrees on 7 dates of 2026; Hanafi is 4 to 14 degrees away (tools/turkey_backcalc.py)."
+          }
+        }
+      },
+      "regions": [],
+      "known_disagreements": [],
+      "evidence": [],
+      "release_scope": {
+        "status": "included",
+        "reason": null,
+        "revisit_when": null
+      }
+    },
+    {
+      "code": "GB",
+      "default_profile": "mwl",
+      "profiles": {
+        "mwl": {
+          "method": "muslim_world_league",
+          "asr": "standard",
+          "extra_adjustments": null,
+          "high_latitude": {
+            "rule": "global_default"
+          },
+          "notes": "Default only because nothing better is established.",
+          "method_version": "1",
+          "geographic_scope": null,
+          "effective": {
+            "from": null,
+            "until": null
+          }
+        },
+        "moonsighting_general_shafaq": {
+          "method": "moon_sighting_committee",
+          "asr": "standard",
+          "extra_adjustments": null,
+          "high_latitude": {
+            "rule": "global_default"
+          },
+          "notes": "Not one of the Moonsighting Committee's own options. The Committee offers: 0 Hanafi + general Shafaq, 1 Hanafi + white Shafaq, 2 Shafi'i + red Shafaq, 3 Ja'fari (PrayerTimeResearch/PrayerTimeAPI). This profile pairs standard (Shafi'i) Asr with the general Shafaq formula, the only one adhan has; by the Committee's definition a Shafi'i user's Isha follows red Shafaq, usually earlier. Kept and renamed so it claims only what it computes (Decision 29). In everyday use in the UK through apps built on adhan. See RESEARCH_mwl_moonsighting.md.",
+          "method_version": "1",
+          "geographic_scope": null,
+          "effective": {
+            "from": null,
+            "until": null
+          },
+          "label": "Moonsighting seasonal formula, general Shafaq, standard Asr (adhan's combination)"
+        }
+      },
+      "regions": [],
+      "known_disagreements": [
+        {
+          "description": "More than one convention is in everyday use; none is the legal reference.",
+          "opened": "2026-12-15",
+          "severity": "by_design"
+        },
+        {
+          "description": "The profile 'moonsighting_general_shafaq' (standard Asr with general Shafaq) is not one of the Moonsighting Committee's own options; the Committee pairs Shafi'i Asr with red Shafaq. Difference not measured: the red Shafaq coefficients are not available to us.",
+          "opened": "2026-12-18",
+          "severity": "open"
+        }
+      ],
+      "evidence": [],
+      "release_scope": {
+        "status": "included",
+        "reason": null,
+        "revisit_when": null
+      }
+    },
+    {
+      "code": "SA",
+      "default_profile": "umm_al_qura",
+      "profiles": {
+        "umm_al_qura": {
+          "method": "umm_al_qura",
+          "method_version": "1",
+          "asr": "standard",
+          "extra_adjustments": null,
+          "high_latitude": {
+            "rule": "global_default"
+          },
+          "geographic_scope": null,
+          "effective": {
+            "from": null,
+            "until": null
+          },
+          "notes": "Method definition is synthetic-to-review: copied from how Miqat 1.4.x behaves, not checked against the authority."
+        }
+      },
+      "regions": [],
+      "known_disagreements": [],
+      "evidence": [],
+      "release_scope": {
+        "status": "excluded",
+        "reason": "Official source, edition and usage rights of the Umm al-Qura data are unresolved; the Ramadan rule and the correction scope are undocumented.",
+        "revisit_when": "a written answer from the authority, or an official dataset under a reuse licence"
+      }
+    }
+  ],
+  "current_engines": {
+    "adhan": "2.0.0+1",
+    "global_prayer_times": "0.1.0"
+  }
+}

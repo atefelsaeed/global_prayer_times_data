@@ -1,0 +1,232 @@
+{
+  "schema_version": 3,
+  "methods": [
+    {
+      "id": "muslim_world_league",
+      "version": "1",
+      "calculation_model": "angle_based",
+      "parameters": {
+        "fajr_angle": 18.0,
+        "isha": {
+          "angle": 17.0
+        },
+        "fixed_adjustments": {
+          "dhuhr": 1
+        }
+      },
+      "parameter_source": {
+        "name": "adhan 2.0.0 preset",
+        "reviewed_against_authority": false
+      },
+      "compatible_engines": [
+        "adhan",
+        "miqat_prayer_engine"
+      ],
+      "geographic_scope": null,
+      "effective": {
+        "from": null,
+        "until": null
+      },
+      "compatibility_status": "assumed_not_tested",
+      "maturity": "defined"
+    },
+    {
+      "id": "egyptian",
+      "version": "2",
+      "calculation_model": "angle_based",
+      "parameters": {
+        "fajr_angle": 19.5,
+        "isha": {
+          "angle": 17.5
+        },
+        "fixed_adjustments": {
+          "dhuhr": null
+        }
+      },
+      "parameter_source": {
+        "name": "Egyptian General Authority for Survey (ESA), letter from its chairman to Dar al-Ifta, as quoted in Dar al-Ifta fatwa no. 4021 (2017)",
+        "references": [
+          "dar_alifta_fatwa_4021"
+        ],
+        "reviewed_against_authority": false,
+        "origin": {
+          "fajr_angle": "quoted_from_authority_letter",
+          "isha.angle": "quoted_from_authority_letter",
+          "fixed_adjustments.dhuhr": "not_stated"
+        },
+        "read_on": "2026-12-17",
+        "note": "Fajr 19°30′ and Isha 17°30′ (sun centre below the horizon) per ESA's chairman's letter (1980s, undated in the fatwa), quoted in fatwa 4021, which also states that 19.5° is still in use in 2017. ESA publishes no method page and has not confirmed this to us, so reviewed_against_authority stays false. No source states any added minutes. Published ESA/NRIAG Dhuhr equals solar transit on the dates checked, so the adhan preset's +1 Dhuhr is not carried over; null = not determined, not zero. See RESEARCH_egypt.md."
+      },
+      "compatible_engines": [
+        "adhan",
+        "miqat_prayer_engine"
+      ],
+      "geographic_scope": null,
+      "effective": {
+        "from": null,
+        "until": null
+      },
+      "compatibility_status": "assumed_not_tested",
+      "maturity": "defined",
+      "previous_versions": [
+        {
+          "version": "1",
+          "parameters": {
+            "fajr_angle": 19.5,
+            "isha": {
+              "angle": 17.5
+            },
+            "fixed_adjustments": {
+              "dhuhr": 1
+            }
+          },
+          "parameter_source": "adhan 2.0.0 preset",
+          "replaced_on": "2026-12-17",
+          "reason": "Parameters sourced to the authority's letter; Dhuhr +1 not supported by any source."
+        }
+      ]
+    },
+    {
+      "id": "turkey",
+      "version": "1",
+      "calculation_model": "angle_based",
+      "parameters": {
+        "fajr_angle": 18.0,
+        "isha": {
+          "angle": 17.0
+        },
+        "fixed_adjustments": {
+          "sunrise": -7,
+          "dhuhr": 5,
+          "asr": 4,
+          "maghrib": 7
+        }
+      },
+      "parameter_source": {
+        "name": "adhan 2.0.0 preset; the minutes are described as Diyanet's convention",
+        "reviewed_against_authority": false
+      },
+      "compatible_engines": [
+        "adhan",
+        "miqat_prayer_engine"
+      ],
+      "geographic_scope": null,
+      "effective": {
+        "from": null,
+        "until": null
+      },
+      "compatibility_status": "assumed_not_tested",
+      "maturity": "defined"
+    },
+    {
+      "id": "moon_sighting_committee",
+      "version": "1",
+      "calculation_model": "seasonal_formula",
+      "parameters": {
+        "formula_id": "moonsighting_adhan_implementation",
+        "base_fajr_angle": 18.0,
+        "base_isha_angle": 18.0,
+        "fixed_adjustments": {
+          "dhuhr": 5,
+          "maghrib": 3
+        }
+      },
+      "parameter_source": {
+        "name": "adhan 2.0.0 preset and its seasonal code",
+        "reviewed_against_authority": false,
+        "note": "Whether adhan's seasonal code matches the Committee's published formula has not been checked."
+      },
+      "compatible_engines": [
+        "adhan"
+      ],
+      "geographic_scope": null,
+      "effective": {
+        "from": null,
+        "until": null
+      },
+      "compatibility_status": "assumed_not_tested",
+      "maturity": "defined"
+    },
+    {
+      "id": "umm_al_qura",
+      "version": "1",
+      "calculation_model": "hybrid",
+      "parameters": {
+        "components": [
+          {
+            "role": "base",
+            "calculation_model": "interval_based",
+            "fajr_angle": 18.5,
+            "isha": {
+              "interval_minutes": 90,
+              "interval_minutes_in_ramadan": 120
+            }
+          },
+          {
+            "role": "correction",
+            "calculation_model": "correction_table",
+            "reference_id": "tswq_ontime_prayer_umm_al_qura",
+            "applies_to": [
+              "fajr",
+              "sunrise",
+              "dhuhr",
+              "asr",
+              "maghrib",
+              "isha"
+            ],
+            "largest_correction_minutes": 5,
+            "zone_hours": 3,
+            "prayer_sources": {
+              "fajr": "correction",
+              "sunrise": "correction",
+              "dhuhr": "correction",
+              "asr": {
+                "shafi": "correction",
+                "hanafi": "base"
+              },
+              "maghrib": "correction",
+              "isha": "correction"
+            }
+          }
+        ],
+        "period_definitions": {
+          "ramadan": {
+            "basis": "unresolved",
+            "source": null,
+            "implementation_note": "Miqat 1.4.x decides it with HijriCalendar.fromDate(day).hMonth == 9 from the hijri 3.0.0 package. Which calendar that follows, and which rule the authority ties the 120 minutes to, is not established."
+          }
+        }
+      },
+      "parameter_source": {
+        "name": "Miqat 1.4.x implementation",
+        "reviewed_against_authority": false,
+        "note": "The correction is an unofficial reconstruction of the official calendar's values (not the authority's own code). The official calendar has no Hanafi Asr."
+      },
+      "compatible_engines": [
+        "miqat_prayer_engine"
+      ],
+      "geographic_scope": {
+        "kind": "box",
+        "lat": [
+          16,
+          33
+        ],
+        "lng": [
+          34.5,
+          56
+        ],
+        "status": "unverified",
+        "documented_by": null,
+        "edge_margin_degrees": 0.5,
+        "note": "The box is Miqat's own choice; no source or independent test documents it."
+      },
+      "effective": {
+        "from": null,
+        "until": null
+      },
+      "compatibility_status": "assumed_not_tested",
+      "maturity": "known_method",
+      "maturity_note": "Known to exist with base parameters (18.5 deg, Isha 90 min). Its correction, Ramadan rule and scope are not documented, so it is a research reference and not a usable profile."
+    }
+  ]
+}

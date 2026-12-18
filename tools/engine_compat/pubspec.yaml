@@ -1,0 +1,10 @@
+name: engine_compat
+description: Checks that engines run the dataset's methods exactly.
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  adhan: 2.0.0+1
+  global_prayer_times: 0.1.0
