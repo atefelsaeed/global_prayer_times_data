@@ -143,6 +143,14 @@ def scope_state(scope, lat, lng):
         return "applies"
     if scope.get("status") != "documented":
         return "unsupported_or_unverified"
+    if scope.get("kind") == "latitude_band":
+        # A whole method limited by latitude (no correction): it applies or not.
+        lo, hi = scope["abs_lat"]
+        m = scope.get("edge_margin_degrees", 0)
+        a = abs(lat)
+        if m and (abs(a - lo) <= m or abs(a - hi) <= m):
+            return "unsupported_or_unverified"
+        return "applies" if lo <= a <= hi else "outside_scope"
     (lat0, lat1), (lng0, lng1) = scope["lat"], scope["lng"]
     inside = lat0 <= lat <= lat1 and lng0 <= lng <= lng1
     m = scope.get("edge_margin_degrees", 0)
@@ -202,7 +210,7 @@ def validate_method(m):
             errors.append(f"method {mid}: unknown origin {o}")
     if "officially_confirmed" in origins and not source.get("reviewed_against_authority"):
         errors.append(f"method {mid}: officially_confirmed needs reviewed_against_authority")
-    if source.get("reviewed_against_authority") and any(o.startswith("inferred_") or o == "not_stated" for o in origins):
+    if source.get("reviewed_against_authority") and any(o.startswith("inferred_") or o in ("not_stated", "secondary_report") for o in origins):
         errors.append(f"method {mid}: reviewed_against_authority with an inferred or unstated value")
     status = m.get("compatibility_status")
     if status is None:
@@ -334,7 +342,8 @@ COMPATIBILITY_STATUSES = ("assumed_not_tested", "tested", "cannot_run_exactly")
 # Where a parameter came from, weakest last. `stated_by_authority` is the
 # authority's own published text; `officially_confirmed` is its answer to us
 # about our record. An inference from published times never raises confidence.
-ORIGINS = ("officially_confirmed", "stated_by_authority", "quoted_from_authority_letter", "engine_preset",
+ORIGINS = ("officially_confirmed", "stated_by_authority", "quoted_from_authority_letter",
+           "copied_from_authority_paper", "secondary_report", "engine_preset",
            "inferred_from_published_times", "not_stated")
 
 

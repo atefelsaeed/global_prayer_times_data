@@ -590,6 +590,42 @@
           "reference": "Riyadh matched"
         }
       }
+    },
+    {
+      "name": "latitude band (whole method)",
+      "scope": {
+        "kind": "latitude_band",
+        "abs_lat": [
+          0,
+          60
+        ],
+        "status": "documented",
+        "documented_by": {
+          "type": "method_source",
+          "reference": "invented"
+        },
+        "edge_margin_degrees": 0
+      },
+      "points": [
+        {
+          "name": "London",
+          "lat": 51.5,
+          "lng": -0.1,
+          "expect": "applies"
+        },
+        {
+          "name": "southern 45",
+          "lat": -45,
+          "lng": 170,
+          "expect": "applies"
+        },
+        {
+          "name": "Lerwick",
+          "lat": 60.15,
+          "lng": -1.15,
+          "expect": "outside_scope"
+        }
+      ]
     }
   ],
   "reference_method_cases": [

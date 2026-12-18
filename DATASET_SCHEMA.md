@@ -21,8 +21,10 @@ Time zones are **not** stored. They come from the IANA database.
   from strongest to weakest: `officially_confirmed` (the authority confirmed it;
   needs `reviewed_against_authority: true`), `stated_by_authority` (the
   authority's own published text, read by us), `quoted_from_authority_letter`,
+  `copied_from_authority_paper` (the authority's paper, through a third party's copy),
+  `secondary_report` (someone else reports what the authority said),
   `engine_preset`, `inferred_from_published_times`, `not_stated`. A method with
-  an inferred or unstated value can never be marked `reviewed_against_authority`.
+  an inferred, secondary or unstated value can never be marked `reviewed_against_authority`.
   Solving an engine problem never moves a value up this list.
 - No derived field is written by hand. `verification.derived` is produced by
   `tools/derive_status.py` and CI rejects a file where it disagrees.
@@ -105,6 +107,10 @@ An engine answers, for a place, one of:
 | `corrected` | scope `documented` and the place is inside |
 | `base_method_only` | scope `documented` and the place is outside |
 | `unsupported_or_unverified` | scope `unverified`, or the place is within `edge_margin_degrees` of the edge |
+
+A whole method can also be limited by latitude (`kind: latitude_band`,
+`abs_lat: [lo, hi]`); the answer is then `applies` or `outside_scope`. Outside it
+the result is not the method, and must not be presented as it.
 
 `documented` requires `documented_by.type` of `method_source` or
 `independent_test`. **A scope is never widened because a nearby city matched.**

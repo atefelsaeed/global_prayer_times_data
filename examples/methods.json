@@ -15,8 +15,19 @@
         }
       },
       "parameter_source": {
-        "name": "adhan 2.0.0 preset",
-        "reviewed_against_authority": false
+        "name": "No Muslim World League text found for the angles or the Dhuhr minute. Fajr 18 rests on a secondary report of MWL statements; Isha 17 and Dhuhr +1 come from calculators (adhan 2.0.0 preset).",
+        "references": [
+          "mwl_fiqh_council_secondary",
+          "praytimes_org"
+        ],
+        "reviewed_against_authority": false,
+        "origin": {
+          "fajr_angle": "secondary_report",
+          "isha.angle": "engine_preset",
+          "fixed_adjustments.dhuhr": "engine_preset"
+        },
+        "read_on": "2026-12-18",
+        "note": "Fajr 18: a secondary source (islam21c, 2018) reports that the MWL Fiqh Council issued declarations for 18 and formed a 2007 committee that produced European timetables at 18 (Brussels, 2009); neither text was found. Isha 17 and Dhuhr +1: only calculators; adhan's own README lists MWL as 18/17 without the minute. Dhuhr +1 is kept as-is (Decision 31): MWL is not the official method of any country in the dataset and changing it would move times without evidence. Values unchanged, version stays 1. See RESEARCH_mwl_moonsighting.md."
       },
       "compatible_engines": [
         "adhan",
@@ -166,15 +177,40 @@
         }
       },
       "parameter_source": {
-        "name": "adhan 2.0.0 preset and its seasonal code",
+        "name": "Moonsighting Committee Worldwide: Dhuhr, Maghrib, the 18-degree comparison and the 55-60 degree rule from its own page (moonsighting.com/how-we.html); the seasonal coefficients from a third-party copy of its founder's paper",
+        "references": [
+          "moonsighting_method_page",
+          "moonsighting_paper_copy"
+        ],
         "reviewed_against_authority": false,
-        "note": "Whether adhan's seasonal code matches the Committee's published formula has not been checked."
+        "origin": {
+          "fixed_adjustments.dhuhr": "stated_by_authority",
+          "fixed_adjustments.maghrib": "stated_by_authority",
+          "base_fajr_angle": "stated_by_authority",
+          "base_isha_angle": "stated_by_authority",
+          "formula_id": "copied_from_authority_paper"
+        },
+        "read_on": "2026-12-18",
+        "note": "The Committee's page states Dhuhr 5 minutes after zenith, Maghrib 3 minutes after sunset (Sunni), and that the 18-degree time is compared with the seasonal function (the more lenient kept); from 55 to 60 degrees the seventh of the night. The coefficients (Fajr 28.65/19.44/32.74/48.1; Isha 'General' 25.6/2.05/-9.21/6.14) are not on the Committee's site; they come from a 2014 gist copying sections 11-12 of Engr. Syed Khalid Shaukat's paper, and adhan matches them exactly. Only the 'General' Shafaq function is available; Red and White are not. Above 60 degrees the Committee moves to latitude 60 with the seventh of the night; adhan has no such rule, so the method is scoped to |lat| <= 60 (Decision 32). Values unchanged, version stays 1."
       },
       "compatible_engines": [
         "adhan",
         "global_prayer_times"
       ],
-      "geographic_scope": null,
+      "geographic_scope": {
+        "kind": "latitude_band",
+        "abs_lat": [
+          0,
+          60
+        ],
+        "status": "documented",
+        "documented_by": {
+          "type": "method_source",
+          "reference": "moonsighting_method_page"
+        },
+        "edge_margin_degrees": 0,
+        "note": "The formula as computed here covers up to 60 degrees. Above 60 the Committee's own rule (move to latitude 60, seventh of the night) is not implemented by adhan, so results there are not the Committee's method."
+      },
       "effective": {
         "from": null,
         "until": null

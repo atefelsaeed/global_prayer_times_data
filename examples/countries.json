@@ -98,7 +98,13 @@
         }
       },
       "regions": [],
-      "known_disagreements": [],
+      "known_disagreements": [
+        {
+          "description": "Publishers of the 'Türkiye Takvimi' hold that the rule applied since 1983 (from a 1982 High Board decision: 18 degrees, no temkin at imsak) is wrong and that imsak should be computed at 19 degrees with temkin, as before 1983; one newspaper report says the change moved imsak in Ankara about 20 minutes later. Diyanet's own temkin page confirms the 1982 decision and states no temkin for imsak and Isha. The critics are not the authority; this changes no value or state.",
+          "opened": "2026-12-18",
+          "severity": "by_design"
+        }
+      ],
       "evidence": [],
       "release_scope": {
         "status": "included",
@@ -132,7 +138,7 @@
           "high_latitude": {
             "rule": "global_default"
           },
-          "notes": "Not one of the Moonsighting Committee's own options. The Committee offers: 0 Hanafi + general Shafaq, 1 Hanafi + white Shafaq, 2 Shafi'i + red Shafaq, 3 Ja'fari (PrayerTimeResearch/PrayerTimeAPI). This profile pairs standard (Shafi'i) Asr with the general Shafaq formula, the only one adhan has; by the Committee's definition a Shafi'i user's Isha follows red Shafaq, usually earlier. Kept and renamed so it claims only what it computes (Decision 29). In everyday use in the UK through apps built on adhan. See RESEARCH_mwl_moonsighting.md.",
+          "notes": "Not one of the Moonsighting Committee's own options. The Committee offers: 0 Hanafi + general Shafaq, 1 Hanafi + white Shafaq, 2 Shafi'i + red Shafaq, 3 Ja'fari (PrayerTimeResearch/PrayerTimeAPI). This profile pairs standard (Shafi'i) Asr with the general Shafaq formula, the only one adhan has; by the Committee's definition a Shafi'i user's Isha follows red Shafaq, usually earlier. Kept and renamed so it claims only what it computes (Decision 29). In everyday use in the UK through apps built on adhan. See RESEARCH_mwl_moonsighting.md. Places above 60 degrees (e.g. Shetland) are outside the method's documented scope: the Committee's own rule there is not implemented (Decision 32).",
           "method_version": "1",
           "geographic_scope": null,
           "effective": {

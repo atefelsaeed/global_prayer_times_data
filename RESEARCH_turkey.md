@@ -168,7 +168,7 @@ None of these has been done.
    - This would be the only way to make the angles `officially_confirmed`.
    - The site gives vakithesaplama@diyanet.gov.tr.
    - It needs your approval; nothing has been sent.
-5. **Record the disagreement** described above, if you agree.
+5. **Done 2026-12-18 (Decision 33).** Record the disagreement described above.
 
 The blocker `method turkey: parameters not reviewed against the authority`
 **stays open**:

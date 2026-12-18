@@ -145,7 +145,7 @@ What remains unsettled:
 
 None of these has been done.
 
-1. **Moonsighting: record the sources in `methods.json`.**
+1. **Done 2026-12-18 (Decision 32).** Moonsighting: record the sources in `methods.json`.
    - Origins:
      - Dhuhr +5 and Maghrib +3: `stated_by_authority` (S1).
      - The rule up to 60°: `stated_by_authority` (S1).
@@ -164,7 +164,7 @@ None of these has been done.
 3. **Moonsighting: ask the Committee** for the Red and White coefficients, the
    rule above 60°, and the terms of its API. This needs your approval; nothing
    has been sent.
-4. **MWL: record Dhuhr +1 as `engine_preset`**, Fajr 18° as
+4. **Done 2026-12-18 (Decision 31): Dhuhr +1 kept.** MWL: record Dhuhr +1 as `engine_preset`, Fajr 18° as
    `inferred` / secondary, and Isha 17° as `engine_preset`.
    - Decide, as for Egypt, whether to keep Dhuhr +1. No MWL source supports it.
    - The other option is a new version with Dhuhr `null` (not determined).

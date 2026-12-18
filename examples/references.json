@@ -138,6 +138,54 @@
       "may_store_values_in_dataset": false,
       "note": "Official times, 869 districts in Turkey and 780 cities abroad (2025). Website all rights reserved; no terms page. The API (awqatsalah.diyanet.gov.tr) needs a signed request form (name, national ID, Ankara courts, KVKK consent, unilateral termination) that gives access only and no licence to store or redistribute times. Read for our back-calculation only; nothing stored. A private comparison would need Atef's decision as for Egypt (B). RESEARCH_turkey.md",
       "scope": "turkey"
+    },
+    {
+      "id": "moonsighting_method_page",
+      "kind": "official",
+      "role": "official",
+      "name": "Moonsighting Committee Worldwide, \"How moonsighting.com calculates prayer times\"",
+      "url": "https://www.moonsighting.com/how-we.html",
+      "usage": "parameter_source",
+      "verification_authority": "none",
+      "note": "The Committee's own text: Dhuhr +5, Maghrib +3, the 18-degree comparison, the seventh of the night from 55 to 60 degrees, the rule above 60, the Shafaq options. No licence or terms on the pages read: treated as all rights reserved; facts cited, text not copied. RESEARCH_mwl_moonsighting.md",
+      "scope": "global",
+      "license": "all_rights_reserved",
+      "terms_reviewed_on": "2026-12-18",
+      "redistribution": "not_permitted_without_permission",
+      "may_redistribute_data": false,
+      "may_store_values_in_dataset": false
+    },
+    {
+      "id": "moonsighting_paper_copy",
+      "kind": "secondary",
+      "role": "secondary",
+      "name": "Gist copying sections 11-12 of Syed Khalid Shaukat's paper (seasonal coefficients)",
+      "url": "https://gist.github.com/z3bi/638c76b69582d4f3bf89",
+      "usage": "parameter_source",
+      "verification_authority": "none",
+      "note": "2014, no licence, a third party's copy of the Committee founder's paper. The coefficients are numbers in a formula (facts); their source is recorded and the paper's text is not copied. Only the 'General' Shafaq function. RESEARCH_mwl_moonsighting.md",
+      "scope": "global",
+      "license": "all_rights_reserved",
+      "terms_reviewed_on": "2026-12-18",
+      "redistribution": "not_permitted_without_permission",
+      "may_redistribute_data": false,
+      "may_store_values_in_dataset": false
+    },
+    {
+      "id": "mwl_fiqh_council_secondary",
+      "kind": "secondary",
+      "role": "secondary",
+      "name": "islam21c (2018): report of MWL Fiqh Council statements on the 18-degree formula",
+      "url": "https://www.islam21c.com/seasonal-reminders/ramadan/uk-europe-ramadan-annual-prayer-timetables/",
+      "usage": "parameter_source",
+      "verification_authority": "none",
+      "note": "Secondary report: the MWL Fiqh Council's declarations for 18 degrees, the 2007 committee and the 2009 Brussels meeting. The MWL's own texts were not found (themwl.org searched). RESEARCH_mwl_moonsighting.md",
+      "scope": "global",
+      "license": "all_rights_reserved",
+      "terms_reviewed_on": "2026-12-18",
+      "redistribution": "not_permitted_without_permission",
+      "may_redistribute_data": false,
+      "may_store_values_in_dataset": false
     }
   ]
 }

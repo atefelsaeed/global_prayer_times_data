@@ -246,3 +246,18 @@ declared engine. It is only an example name for Miqat's wrapper around `adhan`
   ones.
 - **Release blockers: still 9.** No value and no state changed.
 
+---
+
+## Round 11 — sources for MWL, Moonsighting and the Turkey disagreement (Decisions 31–33)
+
+- No value changed in any method (checked against the previous `methods.json`); every version stays.
+- MWL: the weakest-sourced method in the dataset. No value has the authority's text;
+  Fajr rests on a secondary report, the rest on calculators.
+- Moonsighting: most values now come from the Committee's own page. Two gaps
+  remain: the coefficients only through a third-party copy, and the rule above 60°.
+  The GB profile covers the whole UK, and places above 60° (Shetland) fall outside
+  the documented scope.
+- Turkey: the 1983 disagreement is recorded; it is not an authority's position.
+- Release blockers stay at 9; research blockers at 5. New tool cases: latitude band
+  scope (3 points); a secondary-sourced method cannot be marked reviewed.
+
