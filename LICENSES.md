@@ -7,7 +7,7 @@ license.**
 | Material | Licence | Files |
 |---|---|---|
 | Our code | **MIT** (`LICENSE`) | `tools/**/*.py`, `tools/engine_compat/**` (Dart code, `pubspec.yaml`, `pubspec.lock`), `verification/reports/*.dart` |
-| Our dataset and the documents we wrote | **CC BY 4.0**, © 2026 Atef Elsaeed, https://creativecommons.org/licenses/by/4.0/ | `examples/*.json`, every `*.md` file, `verification/reports/*.md` and `*.json` (our own reports and tool outputs) |
+| Our dataset and the documents we wrote | **CC BY 4.0**, © 2026 Atef Elsaeed, https://creativecommons.org/licenses/by/4.0/ | `examples/*.json`, every `*.md` file, `.github/**` (issue templates), `verification/reports/*.md` and `*.json` (our own reports and tool outputs) |
 | Third-party material | **Not ours to license.** It stays under its owners' terms | See below |
 
 ## Third-party material in this repository

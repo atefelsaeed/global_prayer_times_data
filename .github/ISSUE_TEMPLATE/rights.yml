@@ -1,0 +1,20 @@
+name: Rights concern
+description: Tell us if something in this repository may not be ours to publish.
+title: "[rights] <file>"
+labels: ["rights"]
+body:
+  - type: markdown
+    attributes:
+      value: We remove first and discuss after (see LICENSES.md).
+  - type: input
+    id: file
+    attributes:
+      label: File and line, or the material concerned
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it may not be ours to publish
+    validations:
+      required: true

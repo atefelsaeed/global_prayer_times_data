@@ -1,0 +1,22 @@
+name: Suggest a source
+description: Point us to an official text, decision, or timetable publisher we have not read yet.
+title: "[source] <country or method>: <publisher>"
+labels: ["source"]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: Country or method it concerns
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: The source
+      description: Publisher, link, what it states, and when you read it.
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: Its terms of use, if known

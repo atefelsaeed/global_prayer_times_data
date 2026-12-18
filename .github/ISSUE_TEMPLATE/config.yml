@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How contributions are reviewed
+    url: https://github.com/atefelsaeed/global_prayer_times_data/blob/main/CONTRIBUTING.md
+    about: Read this first. No contribution becomes a confirmed value on its own.

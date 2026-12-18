@@ -1,0 +1,53 @@
+name: Propose a value change
+description: Correct or add a method parameter, an Asr rule, a minute convention or a high-latitude rule, with its source.
+title: "[value] <country/method>: <parameter>"
+labels: ["value-change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Every value needs a source. A merged change can add a source or correct a value, but it never raises a country above `candidate` by itself (see CONTRIBUTING.md).
+        Please do **not** paste timetables or text from sources whose terms do not allow it. Link to them and give what you derived.
+  - type: input
+    id: where
+    attributes:
+      label: Country, profile and method
+      placeholder: "e.g. TR / diyanet / turkey"
+    validations:
+      required: true
+  - type: input
+    id: parameter
+    attributes:
+      label: Parameter, current value and proposed value
+      placeholder: "e.g. isha.angle: 17 → 17.5"
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Who publishes it, a link, where in it (page, section, article of a decision), and the date you read it.
+    validations:
+      required: true
+  - type: dropdown
+    id: origin
+    attributes:
+      label: What kind of source is it?
+      options:
+        - The responsible authority's own published text (stated_by_authority)
+        - The authority's answer to a question about this record (officially_confirmed)
+        - A quotation of the authority in another official text (quoted_from_authority_letter)
+        - Published times I analysed (inferred_from_published_times)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: If you analysed published times, how?
+      description: Coordinates, formulas, dates used, and the derived values. Do not paste the published times themselves.
+  - type: textarea
+    id: terms
+    attributes:
+      label: The source's terms, if you know them
+      description: Can its values be stored or redistributed?
